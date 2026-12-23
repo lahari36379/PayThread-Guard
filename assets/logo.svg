@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="PayThread Guard Logo">
+  <defs>
+    <linearGradient id="ptgShieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="ptgBgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#172235"/>
+      <stop offset="100%" stop-color="#0B1220"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Cybersecurity Shield -->
+  <path d="M60 8 L104 24 C104 62 90 92 60 112 C30 92 16 62 16 24 Z"
+        fill="url(#ptgBgGrad)" stroke="url(#ptgShieldGrad)" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Inner subtle rim -->
+  <path d="M60 16 L96 29 C96 60 84 85 60 102 C36 85 24 60 24 29 Z"
+        fill="none" stroke="#14B8A6" stroke-opacity="0.25" stroke-width="1.5"/>
+  <!-- Email Envelope -->
+  <rect x="33" y="40" width="54" height="36" rx="5" ry="5"
+        fill="#111827" stroke="#F8FAFC" stroke-width="2.6"/>
+  <path d="M35 43 L60 61 L85 43"
+        fill="none" stroke="#14B8A6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Payment Verification Checkmark Badge -->
+  <circle cx="80" cy="72" r="14" fill="#14B8A6" stroke="#0B1220" stroke-width="3"/>
+  <path d="M73.5 72 L78 76.5 L87 67"
+        fill="none" stroke="#0B1220" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

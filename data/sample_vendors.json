@@ -1,0 +1,123 @@
+[
+  {
+    "vendor_name": "ABC Suppliers",
+    "official_email": "accounts@abc.example",
+    "verified_domain": "abc.example",
+    "trusted_contact": "+91-90000-00101 (Synthetic Desk)",
+    "beneficiary_name": "ABC Suppliers",
+    "bank_account_number": "000000001234",
+    "ifsc_code": "TEST0001234",
+    "bank_name": "Demo Bank",
+    "verification_status": "Verified"
+  },
+  {
+    "vendor_name": "Bharat Precision Components",
+    "official_email": "billing@bharatprecision.example",
+    "verified_domain": "bharatprecision.example",
+    "trusted_contact": "+91-90000-00102 (Synthetic Desk)",
+    "beneficiary_name": "Bharat Precision Components Pvt Ltd",
+    "bank_account_number": "004512349001",
+    "ifsc_code": "BPCN0004501",
+    "bank_name": "Deccan Commercial Bank",
+    "verification_status": "Verified"
+  },
+  {
+    "vendor_name": "Kaveri Logistics Solutions",
+    "official_email": "finance@kaverilogistics.example",
+    "verified_domain": "kaverilogistics.example",
+    "trusted_contact": "+91-90000-00103 (Synthetic Desk)",
+    "beneficiary_name": "Kaveri Logistics Solutions LLP",
+    "bank_account_number": "102938475610",
+    "ifsc_code": "KVLB0002018",
+    "bank_name": "Southern Trade Bank",
+    "verification_status": "Verified"
+  },
+  {
+    "vendor_name": "Sahyadri Cloud Services",
+    "official_email": "ar@sahyadricloud.example",
+    "verified_domain": "sahyadricloud.example",
+    "trusted_contact": "+91-90000-00104 (Synthetic Desk)",
+    "beneficiary_name": "Sahyadri Cloud Services Pvt Ltd",
+    "bank_account_number": "550011223344",
+    "ifsc_code": "SYDC0007721",
+    "bank_name": "Apex Corporate Bank",
+    "verification_status": "Verified"
+  },
+  {
+    "vendor_name": "Godavari Steel Traders",
+    "official_email": "accounts@godavaristeel.example",
+    "verified_domain": "godavaristeel.example",
+    "trusted_contact": "+91-90000-00105 (Synthetic Desk)",
+    "beneficiary_name": "Godavari Steel Traders",
+    "bank_account_number": "008877665544",
+    "ifsc_code": "GSTB0003309",
+    "bank_name": "Coastal Union Bank",
+    "verification_status": "Verified"
+  },
+  {
+    "vendor_name": "Narmada Packaging Corp",
+    "official_email": "invoices@narmadapack.example",
+    "verified_domain": "narmadapack.example",
+    "trusted_contact": "+91-90000-00106 (Synthetic Desk)",
+    "beneficiary_name": "Narmada Packaging Corp",
+    "bank_account_number": "223344556677",
+    "ifsc_code": "NMPK0006110",
+    "bank_name": "Central Demo Bank",
+    "verification_status": "Verified"
+  },
+  {
+    "vendor_name": "Vindhya Medical Supplies",
+    "official_email": "payments@vindhyamed.example",
+    "verified_domain": "vindhyamed.example",
+    "trusted_contact": "+91-90000-00107 (Synthetic Desk)",
+    "beneficiary_name": "Vindhya Medical Supplies Pvt Ltd",
+    "bank_account_number": "001199228833",
+    "ifsc_code": "VMED0009082",
+    "bank_name": "Metro Trust Bank",
+    "verification_status": "Verified"
+  },
+  {
+    "vendor_name": "Coromandel Industrial Cables",
+    "official_email": "treasury@coromandelcables.example",
+    "verified_domain": "coromandelcables.example",
+    "trusted_contact": "+91-90000-00108 (Synthetic Desk)",
+    "beneficiary_name": "Coromandel Industrial Cables Ltd",
+    "bank_account_number": "778899001122",
+    "ifsc_code": "CRMC0005144",
+    "bank_name": "Bayview Bank",
+    "verification_status": "Verified"
+  },
+  {
+    "vendor_name": "Nilgiri Tea Exports",
+    "official_email": "accounts@nilgiritea.example",
+    "verified_domain": "nilgiritea.example",
+    "trusted_contact": "+91-90000-00109 (Synthetic Desk)",
+    "beneficiary_name": "Nilgiri Tea Exports LLP",
+    "bank_account_number": "334455667788",
+    "ifsc_code": "NLGT0001405",
+    "bank_name": "Highland Bank",
+    "verification_status": "Verified"
+  },
+  {
+    "vendor_name": "Deccan Solar Energy",
+    "official_email": "finance@deccansolar.example",
+    "verified_domain": "deccansolar.example",
+    "trusted_contact": "+91-90000-00110 (Synthetic Desk)",
+    "beneficiary_name": "Deccan Solar Energy Pvt Ltd",
+    "bank_account_number": "009911223388",
+    "ifsc_code": "DCLR0008812",
+    "bank_name": "Sunrise Demo Bank",
+    "verification_status": "Verified"
+  },
+  {
+    "vendor_name": "Krishna Analytical Labs",
+    "official_email": "billing@krishnalabs.example",
+    "verified_domain": "krishnalabs.example",
+    "trusted_contact": "+91-90000-00111 (Synthetic Desk)",
+    "beneficiary_name": "Krishna Analytical Labs",
+    "bank_account_number": "665544332211",
+    "ifsc_code": "KLAB0002290",
+    "bank_name": "Riverstone Bank",
+    "verification_status": "Verified"
+  }
+]

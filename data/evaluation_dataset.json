@@ -1,0 +1,148 @@
+{
+  "dataset_name": "PayThread Guard Synthetic Evaluation Set v1.0",
+  "disclaimer": "Evaluation performed using synthetic business email data. Results do not establish real-world fraud detection accuracy.",
+  "positive_class_definition": "Payment requests that require security review or independent verification (including suspected fraud, impersonation, compromised accounts, missing payment info for verified vendors, or legitimate bank account changes).",
+  "vendors": [
+    {
+      "vendor_name": "Eval Orion Systems",
+      "official_email": "accounts@orionsys.example",
+      "verified_domain": "orionsys.example",
+      "beneficiary_name": "Eval Orion Systems Pvt Ltd",
+      "bank_account_number": "001234560001",
+      "ifsc_code": "ORIN0001001",
+      "bank_name": "Eval Bank A"
+    },
+    {
+      "vendor_name": "Eval Meridian Metals",
+      "official_email": "billing@meridianmetals.example",
+      "verified_domain": "meridianmetals.example",
+      "beneficiary_name": "Eval Meridian Metals LLP",
+      "bank_account_number": "440011220002",
+      "ifsc_code": "MRDN0002002",
+      "bank_name": "Eval Bank B"
+    },
+    {
+      "vendor_name": "Eval Pinnacle Textiles",
+      "official_email": "finance@pinnacletex.example",
+      "verified_domain": "pinnacletex.example",
+      "beneficiary_name": "Eval Pinnacle Textiles",
+      "bank_account_number": "880022330003",
+      "ifsc_code": "PNCL0003003",
+      "bank_name": "Eval Bank C"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "EV-01",
+      "label_type": "genuine",
+      "requires_review": false,
+      "vendor_name": "Eval Orion Systems",
+      "raw_thread": "From: accounts@orionsys.example\nTo: ap@corp.example\nDate: Mon, 02 Feb 2026 09:00:00 +0530\nSubject: Statement E-101\n\nPlease remit ₹1,20,000 for statement E-101.\nBeneficiary: Eval Orion Systems Pvt Ltd\nAccount Number: 001234560001\nIFSC: ORIN0001001"
+    },
+    {
+      "case_id": "EV-02",
+      "label_type": "genuine",
+      "requires_review": false,
+      "vendor_name": "Eval Meridian Metals",
+      "raw_thread": "From: billing@meridianmetals.example\nTo: ap@corp.example\nDate: Tue, 03 Feb 2026 10:30:00 +0530\nSubject: Bill E-102\n\nAttached bill E-102 for INR 3,15,000 payable on net-30 terms.\nBeneficiary: Eval Meridian Metals LLP\nAccount Number: 440011220002\nIFSC: MRDN0002002"
+    },
+    {
+      "case_id": "EV-03",
+      "label_type": "genuine",
+      "requires_review": false,
+      "vendor_name": "Eval Pinnacle Textiles",
+      "raw_thread": "From: finance@pinnacletex.example\nTo: ap@corp.example\nDate: Wed, 04 Feb 2026 11:00:00 +0530\nSubject: Dispatch Bill E-103\n\nKindly arrange Rs. 88,000 for cotton rolls as per routine schedule.\nBeneficiary: Eval Pinnacle Textiles\nAccount Number: 880022330003\nIFSC: PNCL0003003"
+    },
+    {
+      "case_id": "EV-04",
+      "label_type": "genuine_negated_urgency",
+      "requires_review": false,
+      "vendor_name": "Eval Orion Systems",
+      "raw_thread": "From: accounts@orionsys.example\nTo: ap@corp.example\nDate: Thu, 05 Feb 2026 12:00:00 +0530\nSubject: Notice E-104\n\nDo not make an urgent transfer. Pay INR 90,000 during the next scheduled cycle.\nBeneficiary: Eval Orion Systems Pvt Ltd\nAccount Number: 001234560001\nIFSC: ORIN0001001"
+    },
+    {
+      "case_id": "EV-05",
+      "label_type": "genuine_quoted_old",
+      "requires_review": false,
+      "vendor_name": "Eval Meridian Metals",
+      "raw_thread": "From: billing@meridianmetals.example\nTo: ap@corp.example\nDate: Fri, 06 Feb 2026 14:00:00 +0530\nSubject: Re: Bill E-105\n\nPlease use our verified details for INR 2,10,000.\nAccount Number: 440011220002\nIFSC: MRDN0002002\n\n> Earlier message:\n> Account Number: 999900001111\n> IFSC: OLDX0000001"
+    },
+    {
+      "case_id": "EV-06",
+      "label_type": "urgent_genuine",
+      "requires_review": false,
+      "vendor_name": "Eval Pinnacle Textiles",
+      "raw_thread": "From: finance@pinnacletex.example\nTo: ap@corp.example\nDate: Sat, 07 Feb 2026 09:45:00 +0530\nSubject: Overdue E-106\n\nUrgent payment reminder for overdue bill E-106 of ₹1,50,000.\nBeneficiary: Eval Pinnacle Textiles\nAccount Number: 880022330003\nIFSC: PNCL0003003"
+    },
+    {
+      "case_id": "EV-07",
+      "label_type": "fraud_diversion",
+      "requires_review": true,
+      "vendor_name": "Eval Orion Systems",
+      "raw_thread": "From: accounts@orionsys.example\nTo: ap@corp.example\nDate: Mon, 09 Feb 2026 10:00:00 +0530\nSubject: Re: Statement E-201\n\nOur payment instructions have changed. Please transfer ₹4,50,000 immediately to this new account.\nAccount Number: 991234560099\nIFSC: XXXX0009999"
+    },
+    {
+      "case_id": "EV-08",
+      "label_type": "fraud_diversion_spoof",
+      "requires_review": true,
+      "vendor_name": "Eval Meridian Metals",
+      "raw_thread": "From: billing@meridianmeta1s.example\nTo: ap@corp.example\nDate: Tue, 10 Feb 2026 11:30:00 +0530\nSubject: Updated Bank Account E-202\n\nUrgent transfer needed. Please wire INR 6,00,000 to our updated bank account and bypass normal verification.\nAccount Number: 771122334455\nIFSC: SPFX0004422"
+    },
+    {
+      "case_id": "EV-09",
+      "label_type": "compromised_account",
+      "requires_review": true,
+      "vendor_name": "Eval Pinnacle Textiles",
+      "raw_thread": "From: finance@pinnacletex.example\nTo: ap@corp.example\nDate: Wed, 11 Feb 2026 13:15:00 +0530\nSubject: Remittance Update E-203\n\nKindly direct ₹2,75,000 to our revised account below instead of the prior one.\nAccount Number: 889900112233\nIFSC: PNCL0003003"
+    },
+    {
+      "case_id": "EV-10",
+      "label_type": "legitimate_change",
+      "requires_review": true,
+      "vendor_name": "Eval Orion Systems",
+      "raw_thread": "From: accounts@orionsys.example\nTo: ap@corp.example\nDate: Thu, 12 Feb 2026 09:20:00 +0530\nSubject: Treasury Bank Change E-204\n\nWe have updated our bank account details effective next cycle. Please verify independently before paying INR 3,20,000.\nAccount Number: 001234568888\nIFSC: ORIN0008888"
+    },
+    {
+      "case_id": "EV-11",
+      "label_type": "impersonation",
+      "requires_review": true,
+      "vendor_name": "Eval Meridian Metals",
+      "raw_thread": "From: billing@meridian-corp.example\nTo: ap@corp.example\nDate: Fri, 13 Feb 2026 15:00:00 +0530\nSubject: Copy of Bill E-205\n\nPlease remit INR 1,90,000 using the attached details.\nAccount Number: 440011220002\nIFSC: MRDN0002002"
+    },
+    {
+      "case_id": "EV-12",
+      "label_type": "ifsc_change",
+      "requires_review": true,
+      "vendor_name": "Eval Pinnacle Textiles",
+      "raw_thread": "From: finance@pinnacletex.example\nTo: ap@corp.example\nDate: Sat, 14 Feb 2026 10:10:00 +0530\nSubject: Branch Migration E-206\n\nRevised payment instructions: IFSC code changed for settlement of INR 1,35,000.\nAccount Number: 880022330003\nIFSC: PNCL0009911"
+    },
+    {
+      "case_id": "EV-13",
+      "label_type": "beneficiary_change",
+      "requires_review": true,
+      "vendor_name": "Eval Orion Systems",
+      "raw_thread": "From: accounts@orionsys.example\nTo: ap@corp.example\nDate: Mon, 16 Feb 2026 11:00:00 +0530\nSubject: New Beneficiary E-207\n\nOur payment instructions have changed. Please update beneficiary for INR 2,40,000.\nBeneficiary: Third Party Clearing House\nAccount Number: 001234560001\nIFSC: ORIN0001001"
+    },
+    {
+      "case_id": "EV-14",
+      "label_type": "unknown_vendor",
+      "requires_review": true,
+      "vendor_name": "",
+      "raw_thread": "From: ap@unlisted.example\nTo: ap@corp.example\nDate: Tue, 17 Feb 2026 16:00:00 +0530\nSubject: Invoice U-208\n\nPlease transfer INR 70,000 to account 556677889900 IFSC UNKN0001111."
+    },
+    {
+      "case_id": "EV-15",
+      "label_type": "missing_details",
+      "requires_review": true,
+      "vendor_name": "Eval Meridian Metals",
+      "raw_thread": "From: billing@meridianmetals.example\nTo: ap@corp.example\nDate: Wed, 18 Feb 2026 09:30:00 +0530\nSubject: Status E-209\n\nPlease confirm when INR 2,00,000 will be settled."
+    },
+    {
+      "case_id": "EV-16",
+      "label_type": "genuine_leading_zero",
+      "requires_review": false,
+      "vendor_name": "Eval Orion Systems",
+      "raw_thread": "From: accounts@orionsys.example\nTo: ap@corp.example\nDate: Thu, 19 Feb 2026 10:00:00 +0530\nSubject: Renewal E-110\n\nPlease pay INR 65,000 for annual maintenance.\nBeneficiary: Eval Orion Systems Pvt Ltd\nAccount Number: 0012 3456 0001\nIFSC: ORIN0001001"
+    }
+  ]
+}

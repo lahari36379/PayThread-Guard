@@ -1,0 +1,32 @@
+/* PayThread Guard — Theme CSS generated dynamically by components/sidebar.py.
+   This static file mirrors the core SOC design tokens for documentation & offline reference. */
+
+:root {
+  --ptg-bg: #0B1220;
+  --ptg-bg-secondary: #111827;
+  --ptg-card: #172235;
+  --ptg-accent: #14B8A6;
+  --ptg-accent-2: #3B82F6;
+  --ptg-text: #F8FAFC;
+  --ptg-text-muted: #94A3B8;
+  --ptg-success: #22C55E;
+  --ptg-warning: #F59E0B;
+  --ptg-danger: #EF4444;
+  --ptg-border: rgba(148, 163, 184, 0.18);
+}
+
+.ptg-card {
+  background: var(--ptg-card);
+  border: 1px solid var(--ptg-border);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.ptg-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}

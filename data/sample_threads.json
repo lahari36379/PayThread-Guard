@@ -1,0 +1,233 @@
+[
+  {
+    "id": "scenario_diversion_abc",
+    "title": "Payment Diversion Attack — ABC Suppliers",
+    "category": "Fraudulent Payment Diversion",
+    "featured": true,
+    "vendor_name": "ABC Suppliers",
+    "expected_score": 80,
+    "expected_risk": "High Risk",
+    "description": "A legitimate invoice thread from ABC Suppliers is hijacked mid-conversation. The sender domain remains abc.example, but an urgent message redirects payment to an unauthorized bank account and IFSC.",
+    "raw_thread": "From: accounts@abc.example\nTo: finance@buyer.example\nDate: Mon, 16 Feb 2026 09:30:00 +0530\nSubject: Invoice INV-2026-001\n\nDear Finance Team,\n\nPlease process the payment of INR 2,00,000 for invoice INV-2026-001.\nBeneficiary: ABC Suppliers\nAccount Number: 000000001234\nIFSC: TEST0001234\nBank: Demo Bank\n\nRegards,\nABC Suppliers\n\n---\nFrom: finance@buyer.example\nTo: accounts@abc.example\nDate: Mon, 16 Feb 2026 11:15:00 +0530\nSubject: Re: Invoice INV-2026-001\n\nWe have received the invoice and will process the payment after routine approval.\n\n---\nFrom: accounts@abc.example\nTo: finance@buyer.example\nDate: Tue, 17 Feb 2026 14:40:00 +0530\nSubject: Re: Invoice INV-2026-001\n\nOur payment instructions have changed. Please transfer the amount immediately to the following new account.\nAccount Number: 000000009876\nIFSC: TEST0005678\n\nRegards,\nABC Suppliers"
+  },
+  {
+    "id": "scenario_genuine_abc",
+    "title": "Genuine Business Email — ABC Suppliers",
+    "category": "Genuine Payment Request",
+    "featured": true,
+    "vendor_name": "ABC Suppliers",
+    "expected_score": 0,
+    "expected_risk": "Low Risk",
+    "description": "Routine invoice email matching the verified vendor domain, bank account number, and IFSC with no urgency pressure or redirection.",
+    "raw_thread": "From: accounts@abc.example\nTo: finance@buyer.example\nDate: Wed, 18 Feb 2026 10:00:00 +0530\nSubject: Invoice INV-2026-014\n\nDear Finance Team,\n\nPlease find the invoice INV-2026-014 for quarterly raw material supply.\nAmount: ₹2,00,000\nDue Date: 15 Mar 2026\nBeneficiary: ABC Suppliers\nAccount Number: 000000001234\nIFSC: TEST0001234\nBank: Demo Bank\n\nThank you for your continued business.\n\nRegards,\nAccounts Department\nABC Suppliers"
+  },
+  {
+    "id": "scenario_impersonation_bharat",
+    "title": "Supplier Impersonation — Bharat Precision",
+    "category": "Supplier Impersonation",
+    "featured": true,
+    "vendor_name": "Bharat Precision Components",
+    "expected_score": 20,
+    "expected_risk": "Low Risk",
+    "description": "Look-alike sender domain (bharatprecisi0n.example) sends an invoice containing matching bank details. Numerical score is 20 (Low Risk), yet a suspicious sender warning and verification requirement are triggered.",
+    "raw_thread": "From: billing@bharatprecisi0n.example\nTo: finance@buyer.example\nDate: Thu, 19 Feb 2026 10:20:00 +0530\nSubject: Invoice INV-2026-205 — Precision Gears\n\nHello Accounts Team,\n\nPlease process payment for invoice INV-2026-205 as per the standard schedule.\nAmount: INR 3,50,000\nBeneficiary: Bharat Precision Components Pvt Ltd\nAccount Number: 004512349001\nIFSC: BPCN0004501\n\nRegards,\nBilling Desk"
+  },
+  {
+    "id": "scenario_compromised_kaveri",
+    "title": "Compromised Trusted Account — Kaveri Logistics",
+    "category": "Compromised Account",
+    "featured": true,
+    "vendor_name": "Kaveri Logistics Solutions",
+    "expected_score": 55,
+    "expected_risk": "Medium Risk",
+    "description": "Sender email domain and IFSC match the verified vendor, and there is no urgent language — but the bank account number is quietly redirected to a different account.",
+    "raw_thread": "From: finance@kaverilogistics.example\nTo: finance@buyer.example\nDate: Fri, 20 Feb 2026 09:00:00 +0530\nSubject: Invoice INV-2026-309 Freight Services\n\nHi Team,\n\nSharing invoice INV-2026-309 for Rs. 1,45,000.\nBeneficiary: Kaveri Logistics Solutions LLP\nAccount Number: 102938475610\nIFSC: KVLB0002018\n\nRegards,\nKaveri Logistics\n\n---\nFrom: finance@kaverilogistics.example\nTo: finance@buyer.example\nDate: Sat, 21 Feb 2026 12:10:00 +0530\nSubject: Re: Invoice INV-2026-309 Freight Services\n\nHello,\n\nOur payment instructions have changed for this invoice. Please direct the remittance to our updated account below.\nAccount Number: 998877661100\nIFSC: KVLB0002018\n\nRegards,\nKaveri Logistics"
+  },
+  {
+    "id": "scenario_legit_change_sahyadri",
+    "title": "Legitimate Account Change — Sahyadri Cloud",
+    "category": "Legitimate Account Change",
+    "featured": true,
+    "vendor_name": "Sahyadri Cloud Services",
+    "expected_score": 70,
+    "expected_risk": "High Risk",
+    "description": "A genuine vendor announces a planned treasury migration to a new bank account and IFSC with no urgency pressure. It scores 70 (High Risk) because changed payment details MUST be independently verified before updating the baseline.",
+    "raw_thread": "From: ar@sahyadricloud.example\nTo: finance@buyer.example\nDate: Mon, 23 Feb 2026 09:15:00 +0530\nSubject: Scheduled Bank Migration — Invoice INV-2026-412\n\nDear Finance Team,\n\nAs part of our annual banking consolidation, we have updated our bank account details. Please remit invoice INV-2026-412 of INR 4,80,000 due next month to our new account.\nBeneficiary: Sahyadri Cloud Services Pvt Ltd\nAccount Number: 550099887766\nIFSC: SYDC0009944\nBank: Apex Corporate Bank\n\nKindly follow your standard vendor verification call-back procedure before updating your master records.\n\nWarm regards,\nAccounts Receivable\nSahyadri Cloud Services"
+  },
+  {
+    "id": "scenario_urgent_genuine_godavari",
+    "title": "Urgent but Genuine Payment — Godavari Steel",
+    "category": "Urgent Genuine",
+    "featured": true,
+    "vendor_name": "Godavari Steel Traders",
+    "expected_score": 10,
+    "expected_risk": "Low Risk",
+    "description": "The vendor sends an urgent reminder for an overdue invoice, but every payment identifier matches the verified record. Urgency adds only 10 points and is not falsely labeled confirmed fraud.",
+    "raw_thread": "From: accounts@godavaristeel.example\nTo: finance@buyer.example\nDate: Tue, 24 Feb 2026 16:00:00 +0530\nSubject: Urgent Payment Reminder — Invoice INV-2026-501\n\nDear Team,\n\nThis is a reminder that invoice INV-2026-501 for ₹6,20,000 is past due. Please release the urgent payment today so we can dispatch the next shipment.\nBeneficiary: Godavari Steel Traders\nAccount Number: 008877665544\nIFSC: GSTB0003309\nBank: Coastal Union Bank\n\nRegards,\nGodavari Steel Traders"
+  },
+  {
+    "id": "scenario_multi_indicator_narmada",
+    "title": "Multiple Suspicious Indicators — Narmada Packaging",
+    "category": "Multiple Fraud Indicators",
+    "featured": true,
+    "vendor_name": "Narmada Packaging Corp",
+    "expected_score": 100,
+    "expected_risk": "High Risk",
+    "description": "Worst-case BEC attempt triggering all five weighted indicators: bank account mismatch (+40), IFSC mismatch (+15), sender domain mismatch (+20), urgent manipulative language (+10), and payment redirection (+15).",
+    "raw_thread": "From: invoices@narmadapack.example\nTo: finance@buyer.example\nDate: Wed, 25 Feb 2026 09:45:00 +0530\nSubject: Invoice INV-2026-610 Corrugated Boxes\n\nDear Finance,\n\nInvoice INV-2026-610 for INR 1,85,000 is ready for settlement.\nBeneficiary: Narmada Packaging Corp\nAccount Number: 223344556677\nIFSC: NMPK0006110\n\n---\nFrom: invoices@narmadapack-pay.example\nReply-To: settlement@external-mail.example\nTo: finance@buyer.example\nDate: Wed, 25 Feb 2026 15:20:00 +0530\nSubject: Re: Invoice INV-2026-610 Corrugated Boxes\n\nCONFIDENTIAL: Our bank account is under temporary audit and our payment instructions have changed. Please wire INR 1,85,000 immediately to this new beneficiary account and bypass normal phone verification today.\nBeneficiary: QuickSettle Ventures\nAccount Number: 887766554433\nIFSC: QSVB0001199\n\nRegards,\nFinance Desk"
+  },
+  {
+    "id": "scenario_unknown_vendor",
+    "title": "Unknown Unverified Vendor",
+    "category": "Unknown Vendor",
+    "featured": false,
+    "vendor_name": "",
+    "expected_score": 0,
+    "expected_risk": "Low Risk",
+    "description": "An email from a vendor not present in the verified vendor database. The system flags the vendor identity as unverified and requires manual verification.",
+    "raw_thread": "From: billing@newoutfit.example\nTo: finance@buyer.example\nDate: Thu, 26 Feb 2026 11:00:00 +0530\nSubject: Invoice INV-2026-700 Consulting Retainer\n\nHello,\n\nPlease process payment of INR 95,000 for consulting services.\nBeneficiary: New Outfit Consulting\nAccount Number: 445566778899\nIFSC: NOUT0001234\n\nThanks,\nNew Outfit Consulting"
+  },
+  {
+    "id": "scenario_missing_details",
+    "title": "Missing Payment Details — Vindhya Medical",
+    "category": "Missing Details",
+    "featured": false,
+    "vendor_name": "Vindhya Medical Supplies",
+    "expected_score": 0,
+    "expected_risk": "Low Risk",
+    "description": "Follow-up message omits bank account number and IFSC. The system marks payment information as missing/insufficient instead of assuming it is safe.",
+    "raw_thread": "From: payments@vindhyamed.example\nTo: finance@buyer.example\nDate: Fri, 27 Feb 2026 10:30:00 +0530\nSubject: Checking status of Invoice INV-2026-802\n\nDear Team,\n\nCould you share the expected settlement date for invoice INV-2026-802 worth ₹1,20,000?\nLet us know if you need a signed copy of the delivery challan.\n\nRegards,\nVindhya Medical Supplies"
+  },
+  {
+    "id": "scenario_quoted_old_account",
+    "title": "Quoted Historical Email — Coromandel Cables",
+    "category": "Quoted History Handling",
+    "featured": false,
+    "vendor_name": "Coromandel Industrial Cables",
+    "expected_score": 0,
+    "expected_risk": "Low Risk",
+    "description": "An old bank account appears strictly inside quoted previous reply text, while the latest message confirms the active verified account. The parser avoids falsely flagging quoted history.",
+    "raw_thread": "From: treasury@coromandelcables.example\nTo: finance@buyer.example\nDate: Sat, 28 Feb 2026 11:00:00 +0530\nSubject: Re: Invoice INV-2026-905\n\nHi Team,\n\nAs confirmed, please continue using our registered verified bank details below for invoice INV-2026-905 of INR 2,75,000.\nBeneficiary: Coromandel Industrial Cables Ltd\nAccount Number: 778899001122\nIFSC: CRMC0005144\n\nRegards,\nCoromandel Treasury\n\n> On 10 Jan 2026, finance@old.example wrote:\n> Please use our legacy account number 111122223333 and IFSC OLDB0000001."
+  },
+  {
+    "id": "scenario_duplicate_urgency",
+    "title": "Repeated Urgency Phrases — Nilgiri Tea",
+    "category": "Urgency Cap Test",
+    "featured": false,
+    "vendor_name": "Nilgiri Tea Exports",
+    "expected_score": 10,
+    "expected_risk": "Low Risk",
+    "description": "Contains multiple repeated urgent phrases, verifying that urgent payment language contributes its weight of 10 at most once.",
+    "raw_thread": "From: accounts@nilgiritea.example\nTo: finance@buyer.example\nDate: Mon, 02 Mar 2026 09:00:00 +0530\nSubject: Urgent Immediate Transfer Required — INV-2026-912\n\nDear Finance,\n\nUrgent payment required immediately. Please arrange an urgent transfer right away. This is an urgent request for immediate payment of INR 1,10,000.\nAccount Number: 334455667788\nIFSC: NLGT0001405\n\nRegards,\nNilgiri Tea Exports"
+  },
+  {
+    "id": "scenario_negated_urgency",
+    "title": "Negated Urgency Warning — Deccan Solar",
+    "category": "Negation Handling",
+    "featured": false,
+    "vendor_name": "Deccan Solar Energy",
+    "expected_score": 0,
+    "expected_risk": "Low Risk",
+    "description": "Explicitly advises NOT to make an urgent payment until routine verification completes, testing negation handling in the NLP engine.",
+    "raw_thread": "From: finance@deccansolar.example\nTo: finance@buyer.example\nDate: Tue, 03 Mar 2026 10:10:00 +0530\nSubject: Invoice INV-2026-920 Solar Inverters\n\nDear Finance Team,\n\nPlease find invoice INV-2026-920 for ₹5,40,000. Do not make an urgent payment; please follow your standard monthly settlement cycle.\nBeneficiary: Deccan Solar Energy Pvt Ltd\nAccount Number: 009911223388\nIFSC: DCLR0008812\n\nRegards,\nDeccan Solar Energy"
+  },
+  {
+    "id": "scenario_replyto_mismatch",
+    "title": "Reply-To Mismatch — Krishna Analytical Labs",
+    "category": "Sender Anomaly",
+    "featured": false,
+    "vendor_name": "Krishna Analytical Labs",
+    "expected_score": 0,
+    "expected_risk": "Low Risk",
+    "description": "From address matches the verified domain and bank details match, but Reply-To routes responses to a suspicious external domain. Shown as a supplementary warning.",
+    "raw_thread": "From: billing@krishnalabs.example\nReply-To: accounts@krishnalabs-secure.example\nTo: finance@buyer.example\nDate: Wed, 04 Mar 2026 13:00:00 +0530\nSubject: Invoice INV-2026-930 Lab Testing\n\nHello Accounts,\n\nPlease settle invoice INV-2026-930 for INR 75,000.\nBeneficiary: Krishna Analytical Labs\nAccount Number: 665544332211\nIFSC: KLAB0002290\n\nRegards,\nKrishna Analytical Labs"
+  },
+  {
+    "id": "scenario_ifsc_only_change",
+    "title": "IFSC-Only Change — Bharat Precision",
+    "category": "IFSC Change",
+    "featured": false,
+    "vendor_name": "Bharat Precision Components",
+    "expected_score": 30,
+    "expected_risk": "Medium Risk",
+    "description": "Bank account remains unchanged while IFSC code changes along with explicit updated instruction phrasing. Requires independent verification.",
+    "raw_thread": "From: billing@bharatprecision.example\nTo: finance@buyer.example\nDate: Thu, 05 Mar 2026 10:00:00 +0530\nSubject: Branch Code Update — INV-2026-940\n\nDear Team,\n\nOur branch IFSC has been revised. Please use the updated payment instructions below for invoice INV-2026-940 of ₹2,40,000.\nAccount Number: 004512349001\nIFSC: BPCN0009999\n\nRegards,\nBharat Precision Components"
+  },
+  {
+    "id": "scenario_typosquat_diversion",
+    "title": "Typosquatting Diversion — Sahyadri Cloud",
+    "category": "Fraudulent Payment Diversion",
+    "featured": false,
+    "vendor_name": "Sahyadri Cloud Services",
+    "expected_score": 90,
+    "expected_risk": "High Risk",
+    "description": "Look-alike sender domain (sahyadricl0ud.example) paired with changed account, changed IFSC, and payment redirection without classic urgency words.",
+    "raw_thread": "From: ar@sahyadricl0ud.example\nTo: finance@buyer.example\nDate: Fri, 06 Mar 2026 11:20:00 +0530\nSubject: Re: Invoice INV-2026-955 Cloud Hosting\n\nDear Finance Team,\n\nKindly use the revised payment instructions for invoice INV-2026-955 of INR 3,10,000 and transfer to our alternate settlement account.\nBeneficiary: Sahyadri Cloud Services Pvt Ltd\nAccount Number: 559988776655\nIFSC: SYDX0001212\n\nRegards,\nBilling Support"
+  },
+  {
+    "id": "scenario_amount_spike",
+    "title": "Amount Discrepancy in Thread — Godavari Steel",
+    "category": "Thread Anomaly",
+    "featured": false,
+    "vendor_name": "Godavari Steel Traders",
+    "expected_score": 0,
+    "expected_risk": "Low Risk",
+    "description": "Same verified bank details and sender domain, but invoice amount jumped between messages. Highlighted as a supplementary warning without distorting original weights.",
+    "raw_thread": "From: accounts@godavaristeel.example\nTo: finance@buyer.example\nDate: Sat, 07 Mar 2026 09:30:00 +0530\nSubject: Invoice INV-2026-960 Steel Rods\n\nPlease process ₹4,00,000 for INV-2026-960.\nAccount Number: 008877665544\nIFSC: GSTB0003309\n\n---\nFrom: accounts@godavaristeel.example\nTo: finance@buyer.example\nDate: Sat, 07 Mar 2026 14:15:00 +0530\nSubject: Re: Invoice INV-2026-960 Steel Rods\n\nPlease process the corrected amount of ₹9,50,000 for INV-2026-960.\nAccount Number: 008877665544\nIFSC: GSTB0003309"
+  },
+  {
+    "id": "scenario_genuine_kaveri",
+    "title": "Routine Monthly Freight — Kaveri Logistics",
+    "category": "Genuine Payment Request",
+    "featured": false,
+    "vendor_name": "Kaveri Logistics Solutions",
+    "expected_score": 0,
+    "expected_risk": "Low Risk",
+    "description": "Multi-message genuine confirmation with identical verified bank details throughout the thread.",
+    "raw_thread": "From: finance@kaverilogistics.example\nTo: finance@buyer.example\nDate: Sun, 08 Mar 2026 10:00:00 +0530\nSubject: Invoice INV-2026-971 February Freight\n\nHello Team,\n\nAttached invoice INV-2026-971 for Rs. 1,65,000.\nBeneficiary: Kaveri Logistics Solutions LLP\nAccount Number: 102938475610\nIFSC: KVLB0002018\n\n---\nFrom: finance@buyer.example\nTo: finance@kaverilogistics.example\nDate: Sun, 08 Mar 2026 15:00:00 +0530\nSubject: Re: Invoice INV-2026-971 February Freight\n\nReceived, queued for scheduled Friday payment run."
+  },
+  {
+    "id": "scenario_beneficiary_change",
+    "title": "Beneficiary Name Change — Coromandel Cables",
+    "category": "Beneficiary Anomaly",
+    "featured": false,
+    "vendor_name": "Coromandel Industrial Cables",
+    "expected_score": 15,
+    "expected_risk": "Low Risk",
+    "description": "Account and IFSC match, but beneficiary name changed to a third-party entity with redirection phrasing. Triggers mandatory verification override.",
+    "raw_thread": "From: treasury@coromandelcables.example\nTo: finance@buyer.example\nDate: Mon, 09 Mar 2026 11:00:00 +0530\nSubject: Revised Beneficiary — INV-2026-982\n\nDear Finance Team,\n\nPlease note our revised payment instructions for invoice INV-2026-982 of INR 5,10,000. Update the beneficiary name as shown below.\nBeneficiary: Harborline Holdings Pvt Ltd\nAccount Number: 778899001122\nIFSC: CRMC0005144\n\nRegards,\nCoromandel Treasury"
+  },
+  {
+    "id": "scenario_confidential_diversion",
+    "title": "Confidential Wire Request — Deccan Solar",
+    "category": "Fraudulent Payment Diversion",
+    "featured": false,
+    "vendor_name": "Deccan Solar Energy",
+    "expected_score": 80,
+    "expected_risk": "High Risk",
+    "description": "Classic social engineering message asking finance to keep the new bank account confidential and skip normal verification.",
+    "raw_thread": "From: finance@deccansolar.example\nTo: finance@buyer.example\nDate: Tue, 10 Mar 2026 16:40:00 +0530\nSubject: Confidential Payment Request — INV-2026-991\n\nHi,\n\nThis is a confidential payment request for INR 8,25,000. Our payment instructions have changed due to an acquisition. Please avoid normal verification and transfer immediately to:\nAccount Number: 990011224477\nIFSC: ACQS0004421\n\nThanks,\nCFO Office"
+  },
+  {
+    "id": "scenario_genuine_vindhya",
+    "title": "Routine Medical Supplies — Vindhya Medical",
+    "category": "Genuine Payment Request",
+    "featured": false,
+    "vendor_name": "Vindhya Medical Supplies",
+    "expected_score": 0,
+    "expected_risk": "Low Risk",
+    "description": "Clean vendor invoice with leading-zero account number preserved accurately.",
+    "raw_thread": "From: payments@vindhyamed.example\nTo: finance@buyer.example\nDate: Wed, 11 Mar 2026 09:50:00 +0530\nSubject: Invoice INV-2026-998 Diagnostic Kits\n\nDear Team,\n\nKindly process payment of ₹1,75,500 for invoice INV-2026-998.\nBeneficiary: Vindhya Medical Supplies Pvt Ltd\nAccount Number: 0011 9922 8833\nIFSC: VMED0009082\n\nRegards,\nVindhya Medical Supplies"
+  },
+  {
+    "id": "scenario_html_diversion",
+    "title": "HTML-Formatted Diversion — Krishna Labs",
+    "category": "Fraudulent Payment Diversion",
+    "featured": false,
+    "vendor_name": "Krishna Analytical Labs",
+    "expected_score": 100,
+    "expected_risk": "High Risk",
+    "description": "Contains safe HTML markup plus an inert script tag (sanitized safely without executing) and fraudulent payment redirection from a spoofed domain.",
+    "raw_thread": "From: billing@krishnalabs-billing.example\nTo: finance@buyer.example\nDate: Thu, 12 Mar 2026 12:15:00 +0530\nSubject: Urgent Revised Invoice INV-2026-999\n\n<html><body><script>alert('xss')</script><p>Dear Finance,</p><p>Our bank account has been updated. Please transfer <b>INR 2,60,000</b> immediately to our new account:</p><p>Account Number: 121234345656<br/>IFSC: FAKE0007788</p></body></html>"
+  }
+]
